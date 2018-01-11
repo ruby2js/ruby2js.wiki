@@ -10,11 +10,13 @@ Below is a list of filters and integrations (currently incomplete):
 
 ### Basic
 
-The [functions filter](https://github.com/rubys/ruby2js/wiki/Functions) is what transforms ruby methods into js functions. Classes map to prototypes. Blocks can be used and transform to anonymous functions, and a whole lot of ruby method names get rewritten to their js equivalents.
+The functions filter [see the readme](https://github.com/rubys/ruby2js) is what transforms ruby methods into js functions. Classes map to prototypes. Blocks can be used and transform to anonymous functions, and a whole lot of ruby method names get rewritten to their js equivalents.
 
 There is also a return filter, that inserts ruby style automatic returns for the last statement. And a require filter that inlines the required file at compile time.
 
 More js specific there is are strict and es2015 filters, that turn those features on in the output.
+
+A wiki page on [Iterating](https://github.com/rubys/ruby2js/wiki/Iterating) explains common enumerable conversions, and how to create for loops.
 
 ### Vue
 
