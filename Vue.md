@@ -7,7 +7,7 @@ Instance methods of the class, become data members for Vue. The `initialize` met
 
 ```ruby
     class App < Vue
-      options el: '#app'
+      el '#app'
       def initialize
         @message = 'Hello Vue! Ruby2Js here.'
       end
@@ -57,4 +57,54 @@ The filter detects if your class has a `render` method, **or** a template defini
       })
 ```
 notice also how the class name becomes the variable name, as before, but also the component name in kebab-case (as per Vue convention)
-   
+
+## Methods and computed values
+
+In Vue you can use computed values. These are methods that take no argument and the return value is **cached**.
+
+Vue lets you define methods, which may take arguments, but are not cached. They are still reactive though, which is great.
+
+Ruby2js will sort instance methods, so that methods with arguments become vue methods, and methods without arguments become computed properties. Like this:
+
+```ruby
+  class Todo < Vue
+    options el: ".start"
+    def initialize
+      @arr = [1,2,3]
+    end
+    def calc_something(a,b)
+      return a +b
+    end
+    def sum_of
+      return  @arr.inject(0) { |sum , item | sum + item }
+    end
+  end
+```
+```javascript
+    const Todo = new Vue({
+      el: ".manage_start",  
+      data() {
+        return {arr: [1, 2, 3]}
+      },
+      methods: {
+        calc_something(a, b) {
+         return a + b
+         }
+      },
+      computed: {
+        sum_of() {
+          return this.$data.arr.reduce((sum, item) => sum + item, 0)
+        }
+      }
+   })
+```
+
+And while this is really handy in 95% of the cases, sometimes you need methods without arguments, because they may return values that **should not be cached** (and cause weird bugs if they are). You can just defined the method with and arguement that you don't use, which doesn't even have to be passed on invocation.
+
+## Vue Lifecycle and special
+
+Vue let's you define lifecycle hooks. Eg when the method `mounted` is defined, it will be called when the component or app is mounted. The full list is on vue.js or https://github.com/rubys/ruby2js/blob/master/lib/ruby2js/filter/vue.rb . When a method with this named is defined, it will be hoisted into the constructor, and not be part of the methods hash.
+
+## Rendering
+
+Vue can be used with templates and the template language, or component may define a render method and generate the dom directly. To this end Ruby2js lets you use [wunderbar](https://github.com/rubys/wunderbar) dsl.
