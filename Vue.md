@@ -116,6 +116,9 @@ And while this is really handy in 95% of the cases, sometimes you need methods w
 
 Vue let's you define lifecycle hooks. Eg when the method `mounted` is defined, it will be called when the component or app is mounted. The full list is on vue.js or https://github.com/rubys/ruby2js/blob/master/lib/ruby2js/filter/vue.rb . When a method with this named is defined, it will be hoisted into the constructor, and not be part of the methods hash.
 
+To call Vue **dollar functions** like $emit (for events) use the `Vue` class as receiver instead, so 
+`this.$emit(arg)` becomes `Vue.emit(arg)`
+
 ## Rendering
 
 Vue can be used with templates and the template language, or component may define a render method and generate the dom directly. To this end Ruby2js lets you use [wunderbar](https://github.com/rubys/wunderbar) dsl.
