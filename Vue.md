@@ -58,6 +58,17 @@ The filter detects if your class has a `render` method, **or** a template defini
 ```
 notice also how the class name becomes the variable name, as before, but also the component name in kebab-case (as per Vue convention)
 
+**Props** (for components) work in a similar way, as if it were a class method:
+
+```ruby
+    class TodoItem <Vue
+      props [:message]  #OR
+      props message: String  #OR
+      props message: {type: String , required: false} 
+    end
+```
+all transform into what you would expect.
+
 ## Methods and computed values
 
 In Vue you can use computed values. These are methods that take no argument and the return value is **cached**.
@@ -99,7 +110,7 @@ Ruby2js will sort instance methods, so that methods with arguments become vue me
    })
 ```
 
-And while this is really handy in 95% of the cases, sometimes you need methods without arguments, because they may return values that **should not be cached** (and cause weird bugs if they are). You can just defined the method with and arguement that you don't use, which doesn't even have to be passed on invocation.
+And while this is really handy in 95% of the cases, sometimes you need methods without arguments, because they may return values that **should not be cached** (and cause weird bugs if they are). You can just defined the method with and argument that you don't use, which doesn't even have to be passed on invocation.
 
 ## Vue Lifecycle and special
 
