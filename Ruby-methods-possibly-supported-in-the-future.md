@@ -2,3 +2,4 @@ This is not a list of what _is_ supported now or what _will_ be supported. It's 
 
 * `SecureRandom.alphanumeric(30) => "ixdGT9CAjpoEZ4IEiFnkCYICJFDhOI"`
 * `SecureRandom.random_number(30) => 23`
+* `value.present?`
