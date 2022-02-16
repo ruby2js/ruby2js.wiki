@@ -8,7 +8,7 @@ Ruby2js tries to make the writing of JS easier, and so transforms blocks into fu
 
 `.each` becomes `.forEach` , so be mindful of returns
 
-unless **es2105** is enabled, then
+unless **es2015** is enabled, then
 
 `.each` becomes `for of` and returns work again
 
